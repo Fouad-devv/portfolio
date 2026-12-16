@@ -3,7 +3,7 @@ import { useParams, Link, Navigate } from "react-router-dom"
 import { ArrowLeft, ExternalLink, Lock, CheckCircle, Code2 } from "lucide-react"
 import { projects } from "@/data/projects"
 import { useLang } from "@/hooks/useLang"
-import { coverStyle, coverAccent } from "./coverColors"
+import { coverStyle, coverAccent, coverImage } from "./coverColors"
 import { ArchDiagram } from "./ArchDiagram"
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -47,17 +47,29 @@ export default function ProjectDetailPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE }}
           className="relative rounded-2xl overflow-hidden mb-10"
-          style={coverStyle(project.cover)}
+          style={coverImage(project.cover) ? undefined : coverStyle(project.cover)}
         >
-          {/* Dot grid */}
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
-          />
+          {/* Photo or dot-grid background */}
+          {coverImage(project.cover) ? (
+            <>
+              <img
+                src={coverImage(project.cover)}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+            </>
+          ) : (
+            <div
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)",
+                backgroundSize: "28px 28px",
+              }}
+            />
+          )}
           <div className="relative px-8 py-10 sm:px-12 sm:py-14">
             {/* Badges */}
             <div className="flex flex-wrap gap-2 mb-5">

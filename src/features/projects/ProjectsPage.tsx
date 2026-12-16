@@ -5,7 +5,7 @@ import { ArrowRight, ExternalLink, Lock, Star } from "lucide-react"
 import { projects, otherRepos } from "@/data/projects"
 import type { Category } from "@/data/types"
 import { useLang } from "@/hooks/useLang"
-import { coverStyle } from "./coverColors"
+import { ProjectCover } from "./ProjectCover"
 
 type Lang = "fr" | "en"
 
@@ -107,15 +107,7 @@ export default function ProjectsPage() {
                 className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col"
               >
                 {/* Cover */}
-                <div className="relative h-40 overflow-hidden" style={coverStyle(project.cover)}>
-                  <div
-                    className="absolute inset-0 opacity-25"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  />
+                <ProjectCover cover={project.cover} height="h-44">
                   {/* Top badges */}
                   <div className="absolute top-3 right-3 flex gap-1.5">
                     {project.featured && (
@@ -147,7 +139,7 @@ export default function ProjectsPage() {
                       {project.year}
                     </span>
                   )}
-                </div>
+                </ProjectCover>
 
                 {/* Body */}
                 <div className="flex flex-col gap-3 p-5 flex-1">

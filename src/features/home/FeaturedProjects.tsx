@@ -4,23 +4,9 @@ import { Link } from "react-router-dom"
 import { featuredProjects } from "@/data/projects"
 import type { Category } from "@/data/types"
 import { useLang } from "@/hooks/useLang"
+import { ProjectCover } from "@/features/projects/ProjectCover"
 
 type Lang = "fr" | "en"
-
-const COVER_COLORS: Record<string, readonly [string, string]> = {
-  ventec: ["#7c6cff", "#22d3ee"],
-  "cold-chain": ["#06b6d4", "#0284c7"],
-  seismoroute: ["#f97316", "#dc2626"],
-  "chatbot-rag": ["#10b981", "#06b6d4"],
-  instafrigo: ["#f59e0b", "#ec4899"],
-}
-
-function coverStyle(cover: string): React.CSSProperties {
-  const c = COVER_COLORS[cover] ?? (["#7c6cff", "#a855f7"] as const)
-  return {
-    background: `linear-gradient(135deg, ${c[0]}40 0%, ${c[1]}25 100%)`,
-  }
-}
 
 const CAT_LABELS: Record<Category, Record<Lang, string>> = {
   fullstack: { fr: "Full-Stack", en: "Full-Stack" },
@@ -81,16 +67,7 @@ export function FeaturedProjects() {
               className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col"
             >
               {/* Cover */}
-              <div className="relative h-44 overflow-hidden" style={coverStyle(project.cover)}>
-                {/* Dot grid */}
-                <div
-                  className="absolute inset-0 opacity-30"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)",
-                    backgroundSize: "24px 24px",
-                  }}
-                />
+              <ProjectCover cover={project.cover}>
                 {/* Chips */}
                 <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-1">
                   <div className="flex flex-wrap gap-1.5">
@@ -114,7 +91,7 @@ export function FeaturedProjects() {
                     </span>
                   </div>
                 )}
-              </div>
+              </ProjectCover>
 
               {/* Body */}
               <div className="flex flex-col gap-3 p-5 flex-1">

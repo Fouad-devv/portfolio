@@ -14,6 +14,15 @@ const PALETTE: Record<string, readonly [string, string]> = {
 
 const FALLBACK: readonly [string, string] = ["#7c6cff", "#a855f7"]
 
+const IMAGES: Record<string, string> = {
+  ventec: "/imgs_projects/stagePFA_VentecGRH.jpg",
+  "chatbot-rag": "/imgs_projects/ChatBot_RAG.jpg",
+  gmpp: "/imgs_projects/GMPP.jpg",
+  lumiquality: "/imgs_projects/Lumiquality_IA.jpg",
+  mrp: "/imgs_projects/Gestion_de_production_MRP.jpg",
+  seismoroute: "/imgs_projects/TSP_APP_SesmoRoute.jpg",
+}
+
 export function coverStyle(cover: string): React.CSSProperties {
   const c = PALETTE[cover] ?? FALLBACK
   return {
@@ -23,4 +32,8 @@ export function coverStyle(cover: string): React.CSSProperties {
 
 export function coverAccent(cover: string): string {
   return (PALETTE[cover] ?? FALLBACK)[0]
+}
+
+export function coverImage(cover: string): string | undefined {
+  return IMAGES[cover]
 }
