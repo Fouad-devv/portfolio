@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react"
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { ArrowRight, ExternalLink, Lock, Star } from "lucide-react"
 import { projects, otherRepos } from "@/data/projects"
 import type { Category } from "@/data/types"
@@ -30,6 +30,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export default function ProjectsPage() {
   const lang = useLang()
+  const navigate = useNavigate()
   const [filter, setFilter] = useState<Category | null>(null)
 
   const visible = filter ? projects.filter((p) => p.categories.includes(filter)) : projects
@@ -104,7 +105,8 @@ export default function ProjectsPage() {
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, delay: i * 0.04, ease: EASE }}
                 whileHover={{ y: -4 }}
-                className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col"
+                onClick={() => navigate(`/projets/${project.slug}`)}
+                className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col cursor-pointer"
               >
                 {/* Cover */}
                 <ProjectCover cover={project.cover} height="h-44">
@@ -184,6 +186,7 @@ export default function ProjectsPage() {
                         href={project.links.repo}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="text-muted hover:text-text transition-colors"
                         aria-label="Dépôt GitHub"
                       >

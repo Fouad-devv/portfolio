@@ -1,6 +1,6 @@
 import { motion } from "motion/react"
 import { ArrowRight, Lock } from "lucide-react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { featuredProjects } from "@/data/projects"
 import type { Category } from "@/data/types"
 import { useLang } from "@/hooks/useLang"
@@ -34,6 +34,7 @@ const cardVariants = {
 
 export function FeaturedProjects() {
   const lang = useLang()
+  const navigate = useNavigate()
 
   return (
     <section className="py-20 px-6">
@@ -64,7 +65,8 @@ export function FeaturedProjects() {
               viewport={{ once: true, margin: "-60px" }}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
-              className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col"
+              onClick={() => navigate(`/projets/${project.slug}`)}
+              className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col cursor-pointer"
             >
               {/* Cover */}
               <ProjectCover cover={project.cover}>
