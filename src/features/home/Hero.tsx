@@ -112,36 +112,36 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
           >
-            <div className="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72">
+            <div className="relative">
               {/* Soft glow */}
-              <div className="absolute inset-6 rounded-full bg-accent/25 blur-3xl pointer-events-none" />
-              {/* Outer ring */}
+              <div className="absolute inset-0 scale-110 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
+
+              {/* Gradient ring — image nested inside the padding zone */}
               <div
-                className="absolute inset-0 rounded-full"
+                className="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full"
                 style={{
-                  background:
-                    "conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent))",
-                  padding: "2px",
+                  background: "linear-gradient(135deg, var(--accent), var(--accent-2))",
+                  padding: "2.5px",
                 }}
               >
-                <div className="w-full h-full rounded-full bg-bg" />
-              </div>
-
-              {/* Photo or initials */}
-              {imgError ? (
-                <div className="absolute inset-[3px] rounded-full bg-elevated flex items-center justify-center overflow-hidden">
-                  <span className="text-5xl font-display font-black bg-gradient-to-br from-accent to-accent-2 bg-clip-text text-transparent">
-                    FB
-                  </span>
+                <div className="w-full h-full rounded-full overflow-hidden bg-bg">
+                  {imgError ? (
+                    <div className="w-full h-full flex items-center justify-center bg-elevated">
+                      <span className="text-5xl font-display font-black bg-gradient-to-br from-accent to-accent-2 bg-clip-text text-transparent">
+                        FB
+                      </span>
+                    </div>
+                  ) : (
+                    <img
+                      src={profile.profileImage}
+                      alt="Photo de Fouad BANAN"
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: "center 15%" }}
+                      onError={() => setImgError(true)}
+                    />
+                  )}
                 </div>
-              ) : (
-                <img
-                  src={profile.profileImage}
-                  alt="Photo de Fouad BANAN"
-                  className="absolute inset-[3px] w-[calc(100%-6px)] h-[calc(100%-6px)] rounded-full object-cover object-top"
-                  onError={() => setImgError(true)}
-                />
-              )}
+              </div>
             </div>
           </motion.div>
         </div>
