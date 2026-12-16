@@ -21,6 +21,9 @@ const IMAGES: Record<string, string> = {
   lumiquality: "/imgs_projects/Lumiquality_IA.jpg",
   mrp: "/imgs_projects/Gestion_de_production_MRP.jpg",
   seismoroute: "/imgs_projects/TSP_APP_SesmoRoute.jpg",
+  "cold-chain": "/imgs_projects/ccMonitoring.png",
+  micromouse: "/imgs_projects/MicroMouse.png",
+  instafrigo: "/imgs_projects/instFrigo.png",
 }
 
 export function coverStyle(cover: string): React.CSSProperties {
