@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import AnimatedBackground from '@/components/background/AnimatedBackground'
 import Footer from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
 
@@ -20,6 +21,7 @@ export default function RootLayout() {
         Aller au contenu principal
       </a>
 
+      <AnimatedBackground />
       <Navbar />
 
       <AnimatePresence mode="wait" initial={false}>
