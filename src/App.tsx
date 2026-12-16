@@ -1,9 +1,11 @@
+import { RouterProvider } from 'react-router-dom'
 import { Providers } from './app/providers'
+import { router } from './app/router'
 
 export default function App() {
   return (
     <Providers>
-      <div className="font-body text-text">Fouad BANAN — Portfolio</div>
+      <RouterProvider router={router} />
     </Providers>
   )
 }
