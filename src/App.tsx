@@ -1,3 +1,10 @@
+import { Providers } from './app/providers'
+
 export default function App() {
-  return <div>Fouad BANAN — Portfolio</div>
+  return (
+    <Providers>
+      <div className="font-body text-text">Fouad BANAN — Portfolio</div>
+    </Providers>
+  )
 }
+
