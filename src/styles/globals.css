@@ -119,6 +119,12 @@ body::before {
   color: #fff;
 }
 
+/* ─── Gradient animation (Hero name shimmer) ────── */
+@keyframes gradient {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
 /* ─── Scrollbar (Webkit) ────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
