@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useRef } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from "motion/react"
+import { useEffect, useRef } from "react"
+import { NavLink, useLocation } from "react-router-dom"
 
 interface NavItem {
   to: string
@@ -29,22 +29,22 @@ export default function MobileMenu({ open, onClose, items, cvHref }: Props) {
   useEffect(() => {
     if (!open) return
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === "Escape") onClose()
     }
-    document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
+    document.addEventListener("keydown", handler)
+    return () => document.removeEventListener("keydown", handler)
   }, [open, onClose])
 
   // Lock body scroll and return focus
   useEffect(() => {
     if (open) {
-      document.body.style.overflow = 'hidden'
+      document.body.style.overflow = "hidden"
       closeRef.current?.focus()
     } else {
-      document.body.style.overflow = ''
+      document.body.style.overflow = ""
     }
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = ""
     }
   }, [open])
 
@@ -97,7 +97,7 @@ export default function MobileMenu({ open, onClose, items, cvHref }: Props) {
                   to={item.to}
                   className={({ isActive }) =>
                     `font-display text-4xl font-semibold transition-colors ${
-                      isActive ? 'text-accent' : 'text-text hover:text-accent'
+                      isActive ? "text-accent" : "text-text hover:text-accent"
                     }`
                   }
                 >

@@ -1,5 +1,5 @@
-import { MotionValue, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { useEffect } from 'react'
+import { MotionValue, motion, useMotionValue, useSpring, useTransform } from "motion/react"
+import { useEffect } from "react"
 
 interface BlobConfig {
   color: string
@@ -11,10 +11,10 @@ interface BlobConfig {
 }
 
 const BLOBS: BlobConfig[] = [
-  { color: 'var(--accent)', size: 700, top: '-10%', left: '-5%', duration: 28, delay: 0 },
-  { color: 'var(--accent-2)', size: 600, top: '20%', left: '60%', duration: 35, delay: -8 },
-  { color: 'var(--accent)', size: 500, top: '55%', left: '10%', duration: 42, delay: -15 },
-  { color: 'var(--accent-2)', size: 450, top: '70%', left: '75%', duration: 25, delay: -5 },
+  { color: "var(--accent)", size: 700, top: "-10%", left: "-5%", duration: 28, delay: 0 },
+  { color: "var(--accent-2)", size: 600, top: "20%", left: "60%", duration: 35, delay: -8 },
+  { color: "var(--accent)", size: 500, top: "55%", left: "10%", duration: 42, delay: -15 },
+  { color: "var(--accent-2)", size: 450, top: "70%", left: "75%", duration: 25, delay: -5 },
 ]
 
 interface BlobProps {
@@ -38,7 +38,7 @@ function AuroraBlob({ config, mx, my, index }: BlobProps) {
         top: config.top,
         left: config.left,
         background: config.color,
-        filter: 'blur(120px)',
+        filter: "blur(120px)",
         opacity: 0.18,
         x: blobX,
         y: blobY,
@@ -52,7 +52,7 @@ function AuroraBlob({ config, mx, my, index }: BlobProps) {
         duration: config.duration,
         delay: config.delay,
         repeat: Infinity,
-        ease: 'easeInOut',
+        ease: "easeInOut",
       }}
     />
   )
@@ -71,8 +71,8 @@ export default function Aurora() {
       rawX.set((e.clientX - cx) / cx)
       rawY.set((e.clientY - cy) / cy)
     }
-    window.addEventListener('mousemove', handler, { passive: true })
-    return () => window.removeEventListener('mousemove', handler)
+    window.addEventListener("mousemove", handler, { passive: true })
+    return () => window.removeEventListener("mousemove", handler)
   }, [rawX, rawY])
 
   return (

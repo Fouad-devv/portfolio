@@ -1,6 +1,6 @@
-import { RouterProvider } from 'react-router-dom'
-import { Providers } from './app/providers'
-import { router } from './app/router'
+import { RouterProvider } from "react-router-dom"
+import { Providers } from "./app/providers"
+import { router } from "./app/router"
 
 export default function App() {
   return (
@@ -9,4 +9,3 @@ export default function App() {
     </Providers>
   )
 }
-

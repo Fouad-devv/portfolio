@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from "react"
 
 interface Particle {
   x: number
@@ -9,7 +9,7 @@ interface Particle {
 }
 
 function getAccentColor(): string {
-  return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+  return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()
 }
 
 function countParticles(w: number, h: number) {
@@ -35,7 +35,7 @@ export default function ParticleCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const ctx = canvas.getContext('2d')
+    const ctx = canvas.getContext("2d")
     if (!ctx) return
 
     // Captured non-null references for use in closures
@@ -147,24 +147,20 @@ export default function ParticleCanvas() {
 
     resize()
     draw()
-    window.addEventListener('mousemove', onMouseMove, { passive: true })
-    window.addEventListener('resize', onResize, { passive: true })
-    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener("mousemove", onMouseMove, { passive: true })
+    window.addEventListener("resize", onResize, { passive: true })
+    document.addEventListener("visibilitychange", onVisibility)
 
     return () => {
       cancelAnimationFrame(rafId)
       clearTimeout(resizeTimer)
-      window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('resize', onResize)
-      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener("mousemove", onMouseMove)
+      window.removeEventListener("resize", onResize)
+      document.removeEventListener("visibilitychange", onVisibility)
     }
   }, [])
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute inset-0"
-      aria-hidden="true"
-    />
+    <canvas ref={canvasRef} className="pointer-events-none absolute inset-0" aria-hidden="true" />
   )
 }

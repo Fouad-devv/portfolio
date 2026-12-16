@@ -1,15 +1,15 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* ─── Variable fonts ─────────────────────────────── */
-@import '@fontsource-variable/bricolage-grotesque/wght.css';
-@import '@fontsource-variable/manrope/wght.css';
-@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
 /* ─── Tailwind theme mapping ─────────────────────── */
 @theme inline {
-  --font-display: 'Bricolage Grotesque Variable', sans-serif;
-  --font-body: 'Manrope Variable', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', monospace;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-body: "Manrope Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -96,7 +96,7 @@ body {
 
 /* ─── Noise grain overlay ───────────────────────── */
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   z-index: 9999;

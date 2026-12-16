@@ -1,35 +1,35 @@
-import { motion } from 'motion/react'
-import { useCallback, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { useTheme } from '@/app/providers/useTheme'
-import { useScrolled } from '@/hooks/useScrolled'
-import FBMonogram from './FBMonogram'
-import MobileMenu from './MobileMenu'
+import { motion } from "motion/react"
+import { useCallback, useState } from "react"
+import { Link, NavLink } from "react-router-dom"
+import { useTheme } from "@/app/providers/useTheme"
+import { useScrolled } from "@/hooks/useScrolled"
+import FBMonogram from "./FBMonogram"
+import MobileMenu from "./MobileMenu"
 
-const CV_HREF = '/cv/CV_DEV_Fouad_BANAN.pdf'
+const CV_HREF = "/cv/CV_DEV_Fouad_BANAN.pdf"
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Accueil' },
-  { to: '/projets', label: 'Projets' },
-  { to: '/parcours', label: 'Parcours' },
-  { to: '/contact', label: 'Contact' },
+  { to: "/", label: "Accueil" },
+  { to: "/projets", label: "Projets" },
+  { to: "/parcours", label: "Parcours" },
+  { to: "/contact", label: "Contact" },
 ]
 
 function ThemeToggle() {
   const { resolved, setTheme, theme } = useTheme()
 
   const toggle = () => {
-    if (theme === 'system') {
-      setTheme(resolved === 'dark' ? 'light' : 'dark')
+    if (theme === "system") {
+      setTheme(resolved === "dark" ? "light" : "dark")
     } else {
-      setTheme(theme === 'dark' ? 'light' : 'dark')
+      setTheme(theme === "dark" ? "light" : "dark")
     }
   }
 
   return (
     <button
       onClick={toggle}
-      aria-label={resolved === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre'}
+      aria-label={resolved === "dark" ? "Passer en thème clair" : "Passer en thème sombre"}
       className="rounded-lg p-2 text-muted transition-colors hover:text-text"
     >
       <motion.div
@@ -38,7 +38,7 @@ function ThemeToggle() {
         animate={{ rotate: 0, opacity: 1 }}
         transition={{ duration: 0.25 }}
       >
-        {resolved === 'dark' ? (
+        {resolved === "dark" ? (
           <svg
             width="20"
             height="20"
@@ -78,9 +78,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'border-b border-border bg-surface/80 py-3 shadow-sm backdrop-blur-md'
-            : 'py-5'
+          scrolled ? "border-b border-border bg-surface/80 py-3 shadow-sm backdrop-blur-md" : "py-5"
         }`}
       >
         <nav
@@ -98,7 +96,7 @@ export default function Navbar() {
               <li key={to}>
                 <NavLink
                   to={to}
-                  end={to === '/'}
+                  end={to === "/"}
                   className="relative rounded-lg px-4 py-2 font-mono text-sm uppercase tracking-widest text-muted transition-colors hover:text-text"
                 >
                   {({ isActive }) => (
@@ -107,12 +105,10 @@ export default function Navbar() {
                         <motion.span
                           layoutId="nav-pill"
                           className="absolute inset-0 rounded-lg bg-accent/10"
-                          transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                          transition={{ type: "spring", stiffness: 500, damping: 35 }}
                         />
                       )}
-                      <span className={`relative ${isActive ? 'text-accent' : ''}`}>
-                        {label}
-                      </span>
+                      <span className={`relative ${isActive ? "text-accent" : ""}`}>{label}</span>
                     </>
                   )}
                 </NavLink>
