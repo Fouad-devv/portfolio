@@ -2,18 +2,27 @@ import { motion } from "motion/react"
 import { useCallback, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { useTheme } from "@/app/providers/useTheme"
+import { useLangContext } from "@/app/providers/LangProvider"
 import { useScrolled } from "@/hooks/useScrolled"
 import FBMonogram from "./FBMonogram"
 import MobileMenu from "./MobileMenu"
 
 const CV_HREF = "/cv/CV_DEV_Fouad_BANAN.pdf"
 
-const NAV_ITEMS = [
-  { to: "/", label: "Accueil" },
-  { to: "/projets", label: "Projets" },
-  { to: "/parcours", label: "Parcours" },
-  { to: "/contact", label: "Contact" },
-]
+const NAV_ITEMS = {
+  fr: [
+    { to: "/", label: "Accueil" },
+    { to: "/projets", label: "Projets" },
+    { to: "/parcours", label: "Parcours" },
+    { to: "/contact", label: "Contact" },
+  ],
+  en: [
+    { to: "/", label: "Home" },
+    { to: "/projets", label: "Projects" },
+    { to: "/parcours", label: "Journey" },
+    { to: "/contact", label: "Contact" },
+  ],
+}
 
 function ThemeToggle() {
   const { resolved, setTheme, theme } = useTheme()
@@ -69,7 +78,21 @@ function ThemeToggle() {
   )
 }
 
+function LangToggle() {
+  const { lang, toggleLang } = useLangContext()
+  return (
+    <button
+      onClick={toggleLang}
+      aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
+      className="rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-muted transition-colors hover:text-text"
+    >
+      {lang === "fr" ? "EN" : "FR"}
+    </button>
+  )
+}
+
 export default function Navbar() {
+  const { lang } = useLangContext()
   const scrolled = useScrolled()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -92,7 +115,7 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <ul className="hidden items-center gap-1 md:flex" role="list">
-            {NAV_ITEMS.map(({ to, label }) => (
+            {NAV_ITEMS[lang].map(({ to, label }) => (
               <li key={to}>
                 <NavLink
                   to={to}
@@ -118,6 +141,7 @@ export default function Navbar() {
 
           {/* Right controls */}
           <div className="flex items-center gap-2">
+            <LangToggle />
             <ThemeToggle />
 
             {/* CV download (desktop) */}
@@ -152,7 +176,7 @@ export default function Navbar() {
         </nav>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={closeMenu} items={NAV_ITEMS} cvHref={CV_HREF} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} items={NAV_ITEMS[lang]} cvHref={CV_HREF} />
     </>
   )
 }
