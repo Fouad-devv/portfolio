@@ -105,7 +105,7 @@ export default function ProjectsPage() {
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, delay: i * 0.04, ease: EASE }}
                 whileHover={{ y: -4 }}
-                onClick={() => navigate(`/projets/${project.slug}`)}
+                onClick={() => { void navigate(`/projets/${project.slug}`) }}
                 className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col cursor-pointer"
               >
                 {/* Cover */}

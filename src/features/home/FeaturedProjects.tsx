@@ -62,10 +62,10 @@ export function FeaturedProjects() {
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: 0.1 }}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
-              onClick={() => navigate(`/projets/${project.slug}`)}
+              onClick={() => { void navigate(`/projets/${project.slug}`) }}
               className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col cursor-pointer"
             >
               {/* Cover */}

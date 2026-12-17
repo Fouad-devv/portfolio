@@ -160,7 +160,7 @@ export default function ProjectDetailPage() {
                     variants={listItem}
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 0.1 }}
                     className="flex items-start gap-3 text-muted leading-relaxed"
                   >
                     <CheckCircle
