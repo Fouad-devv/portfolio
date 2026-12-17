@@ -16,17 +16,19 @@ export function RoleCycler({ roles }: Props) {
   const current = roles[index] ?? roles[0] ?? ""
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.span
-        key={index}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="inline-block text-accent"
-      >
-        {current}
-      </motion.span>
-    </AnimatePresence>
+    <span className="inline-block min-w-[12ch] align-bottom overflow-hidden" style={{ height: "1.3em" }}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={index}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-block text-accent"
+        >
+          {current}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   )
 }

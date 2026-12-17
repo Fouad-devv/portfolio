@@ -54,9 +54,10 @@ export default function ProjectDetailPage() {
             <>
               <img
                 src={coverImage(project.cover)}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover"
+                alt={`Aperçu de ${project.title[lang]}`}
+                className="absolute inset-0 w-full h-full object-cover object-top"
+                fetchPriority="high"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
             </>
