@@ -29,10 +29,10 @@ export function Hero() {
   return (
     <section className="relative flex flex-col items-center py-12 px-6 lg:min-h-[calc(100svh-var(--header-h))] lg:justify-center lg:py-16">
       <div className="w-full max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-14 lg:gap-20 items-center">
-          {/* ── Text column ───────────────────────── */}
+        <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-20 items-center">
+          {/* ── Text column ─────────────────────── */}
           <motion.div
-            className="flex flex-col gap-6 order-2 lg:order-1"
+            className="flex flex-col gap-5 lg:gap-6"
             variants={container}
             initial="hidden"
             animate="visible"
@@ -51,10 +51,16 @@ export function Hero() {
             {/* Name */}
             <motion.div variants={item}>
               <h1 className="font-display font-black leading-[0.92] tracking-tight select-none">
-                <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-text">
+                <span
+                  className="block text-text"
+                  style={{ fontSize: "clamp(2.5rem, 10vw, 5rem)" }}
+                >
                   Fouad
                 </span>
-                <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl bg-gradient-to-r from-accent via-accent-2 to-accent bg-[length:200%_auto] bg-clip-text text-transparent animate-[gradient_6s_linear_infinite]">
+                <span
+                  className="block bg-gradient-to-r from-accent via-accent-2 to-accent bg-[length:200%_auto] bg-clip-text text-transparent animate-[gradient_6s_linear_infinite]"
+                  style={{ fontSize: "clamp(2.5rem, 10vw, 5rem)" }}
+                >
                   BANAN
                 </span>
               </h1>
@@ -107,7 +113,7 @@ export function Hero() {
 
           {/* ── Photo column ──────────────────────── */}
           <motion.div
-            className="flex justify-center order-1 lg:order-2"
+            className="flex justify-center"
             initial={{ opacity: 0, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
@@ -118,7 +124,7 @@ export function Hero() {
 
               {/* Gradient ring — image nested inside the padding zone */}
               <div
-                className="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full"
+                className="relative w-36 h-36 sm:w-52 sm:h-52 lg:w-72 lg:h-72 rounded-full"
                 style={{
                   background: "linear-gradient(135deg, var(--accent), var(--accent-2))",
                   padding: "2.5px",
@@ -147,9 +153,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator — desktop only */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted/40"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-muted/40"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.6 }}

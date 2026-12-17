@@ -35,7 +35,7 @@ function MarqueeRow({ items, reverse = false }: RowProps) {
 
 export function TechMarquee() {
   return (
-    <section className="py-16 overflow-hidden" aria-label="Technologies maîtrisées">
+    <section className="py-10 md:py-16 overflow-hidden" aria-label="Technologies maîtrisées">
       <div className="flex flex-col gap-3">
         <MarqueeRow items={ROW_1} />
         <MarqueeRow items={ROW_2} reverse />

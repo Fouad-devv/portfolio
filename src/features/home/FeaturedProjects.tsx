@@ -37,7 +37,7 @@ export function FeaturedProjects() {
   const navigate = useNavigate()
 
   return (
-    <section className="py-20 px-6">
+    <section className="py-12 md:py-20 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-baseline justify-between mb-10">

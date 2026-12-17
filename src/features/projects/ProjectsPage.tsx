@@ -55,39 +55,42 @@ export default function ProjectsPage() {
           </p>
         </motion.div>
 
-        {/* Filter chips */}
+        {/* Filter chips — scrollable on mobile */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-          className="flex flex-wrap gap-2 mb-10"
+          className="relative mb-10"
         >
-          <button
-            onClick={() => setFilter(null)}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 ${
-              filter === null
-                ? "bg-accent text-white border-accent"
-                : "border-border text-muted hover:border-accent/40 hover:text-text"
-            }`}
-          >
-            {lang === "fr" ? "Tous" : "All"} ({projects.length})
-          </button>
-          {ALL_CATEGORIES.map((cat) => {
-            const count = projects.filter((p) => p.categories.includes(cat)).length
-            return (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat === filter ? null : cat)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 ${
-                  filter === cat
-                    ? "bg-accent text-white border-accent"
-                    : "border-border text-muted hover:border-accent/40 hover:text-text"
-                }`}
-              >
-                {catLabel(cat, lang)} ({count})
-              </button>
-            )
-          })}
+          <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-2 md:flex-wrap md:overflow-x-visible md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_90%,transparent)] md:[mask-image:none]">
+
+            <button
+              onClick={() => setFilter(null)}
+              className={`snap-start shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 ${
+                filter === null
+                  ? "bg-accent text-white border-accent"
+                  : "border-border text-muted hover:border-accent/40 hover:text-text"
+              }`}
+            >
+              {lang === "fr" ? "Tous" : "All"} ({projects.length})
+            </button>
+            {ALL_CATEGORIES.map((cat) => {
+              const count = projects.filter((p) => p.categories.includes(cat)).length
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setFilter(cat === filter ? null : cat)}
+                  className={`snap-start shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 ${
+                    filter === cat
+                      ? "bg-accent text-white border-accent"
+                      : "border-border text-muted hover:border-accent/40 hover:text-text"
+                  }`}
+                >
+                  {catLabel(cat, lang)} ({count})
+                </button>
+              )
+            })}
+          </div>
         </motion.div>
 
         {/* Projects grid */}
@@ -103,7 +106,7 @@ export default function ProjectsPage() {
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35, delay: i * 0.04, ease: EASE }}
+                transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.3), ease: EASE }}
                 whileHover={{ y: -4 }}
                 onClick={() => { void navigate(`/projets/${project.slug}`) }}
                 className="group rounded-2xl border border-border bg-surface overflow-hidden flex flex-col cursor-pointer"
@@ -157,10 +160,10 @@ export default function ProjectsPage() {
 
                   {/* Stack */}
                   <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
-                    {project.stack.slice(0, 4).map((tech) => (
+                    {project.stack.slice(0, 4).map((tech, idx) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 text-xs rounded-md bg-elevated border border-border text-muted"
+                        className={`px-2 py-0.5 text-xs rounded-md bg-elevated border border-border text-muted${idx === 3 ? " hidden sm:inline-flex" : ""}`}
                       >
                         {tech}
                       </span>
@@ -168,6 +171,11 @@ export default function ProjectsPage() {
                     {project.stack.length > 4 && (
                       <span className="px-2 py-0.5 text-xs rounded-md bg-elevated border border-border text-muted">
                         +{project.stack.length - 4}
+                      </span>
+                    )}
+                    {project.stack.length === 4 && (
+                      <span className="inline-flex sm:hidden px-2 py-0.5 text-xs rounded-md bg-elevated border border-border text-muted">
+                        +1
                       </span>
                     )}
                   </div>
