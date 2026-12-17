@@ -4,7 +4,6 @@ import AnimatedBackground from "@/components/background/AnimatedBackground"
 import Footer from "@/components/layout/Footer"
 import Navbar from "@/components/layout/Navbar"
 import { ScrollProgress } from "@/components/ux/ScrollProgress"
-import { CustomCursor } from "@/components/ux/CustomCursor"
 import { IntroAnimation } from "@/components/ux/IntroAnimation"
 
 const PAGE_EASE = [0.22, 1, 0.36, 1] as const
@@ -17,7 +16,6 @@ export default function RootLayout() {
       <ScrollRestoration />
       <IntroAnimation />
       <ScrollProgress />
-      <CustomCursor />
 
       {/* Skip link for keyboard/screen reader users */}
       <a
