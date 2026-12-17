@@ -39,7 +39,7 @@ function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label={resolved === "dark" ? "Passer en thème clair" : "Passer en thème sombre"}
-      className="rounded-lg p-2 text-muted transition-colors hover:text-text"
+      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-muted transition-colors hover:text-text"
     >
       <motion.div
         key={resolved}
@@ -84,7 +84,7 @@ function LangToggle() {
     <button
       onClick={toggleLang}
       aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
-      className="rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-muted transition-colors hover:text-text"
+      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-2.5 font-mono text-xs font-semibold uppercase tracking-widest text-muted transition-colors hover:text-text"
     >
       {lang === "fr" ? "EN" : "FR"}
     </button>
@@ -158,7 +158,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-label="Ouvrir le menu"
               aria-expanded={menuOpen}
-              className="rounded-lg p-2 text-muted transition-colors hover:text-text md:hidden"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-muted transition-colors hover:text-text md:hidden"
             >
               <svg
                 width="22"
