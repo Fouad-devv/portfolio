@@ -101,7 +101,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled ? "border-b border-border bg-surface/80 py-3 shadow-sm backdrop-blur-md" : "py-5"
+          scrolled ? "border-b border-border bg-bg/90 py-3 shadow-sm backdrop-blur-md" : "py-5"
         }`}
       >
         <nav
