@@ -143,6 +143,8 @@ export function Hero() {
                       alt="Photo de Fouad BANAN"
                       className="w-full h-full object-cover"
                       style={{ objectPosition: "center 15%" }}
+                      fetchPriority="high"
+                      decoding="async"
                       onError={() => setImgError(true)}
                     />
                   )}

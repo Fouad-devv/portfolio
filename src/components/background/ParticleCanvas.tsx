@@ -14,8 +14,9 @@ function getAccentColor(): string {
 
 function countParticles(w: number, h: number) {
   const area = w * h
-  const count = Math.round(area / 14000)
-  return Math.max(40, Math.min(120, count))
+  const isMobile = w < 768
+  const count = Math.round(area / (isMobile ? 25000 : 14000))
+  return Math.max(isMobile ? 20 : 40, Math.min(isMobile ? 50 : 100, count))
 }
 
 function makeParticles(w: number, h: number): Particle[] {
@@ -33,6 +34,7 @@ export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext("2d")

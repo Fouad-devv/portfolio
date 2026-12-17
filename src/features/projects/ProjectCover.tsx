@@ -17,6 +17,8 @@ export function ProjectCover({ cover, height = "h-44", children }: Props) {
             src={img}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-top"
           />
           {/* Dark gradient overlay so text stays legible */}
