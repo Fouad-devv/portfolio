@@ -74,7 +74,7 @@ export default function ContactPage() {
   const lang = useLang()
 
   return (
-    <main className="min-h-screen pt-28 pb-24 px-6">
+    <main className="min-h-screen pt-10 md:pt-12 pb-24 px-6">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <motion.div

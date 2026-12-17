@@ -27,7 +27,7 @@ export function Hero() {
   const [imgError, setImgError] = useState(false)
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-20 px-6">
+    <section className="relative flex flex-col items-center py-12 px-6 lg:min-h-[calc(100svh-var(--header-h))] lg:justify-center lg:py-16">
       <div className="w-full max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-[1fr_auto] gap-14 lg:gap-20 items-center">
           {/* ── Text column ───────────────────────── */}

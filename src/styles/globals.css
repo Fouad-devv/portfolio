@@ -31,6 +31,7 @@
 
 /* ─── Design tokens: dark (default) ────────────────── */
 :root {
+  --header-h: 60px;
   --bg: #07080c;
   --surface: #0e1016;
   --elevated: #151823;
@@ -71,9 +72,16 @@
   box-sizing: border-box;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,7 +99,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ─── Noise grain overlay ───────────────────────── */

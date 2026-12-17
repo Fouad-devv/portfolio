@@ -34,7 +34,8 @@ export default function RootLayout() {
         <motion.div
           key={location.pathname}
           id="main-content"
-          className="flex min-h-screen flex-col pt-20"
+          className="flex min-h-screen flex-col"
+          style={{ paddingTop: "var(--header-h)" }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}

@@ -36,7 +36,7 @@ export default function ProjectsPage() {
   const visible = filter ? projects.filter((p) => p.categories.includes(filter)) : projects
 
   return (
-    <main className="min-h-screen pt-28 pb-24 px-6">
+    <main className="min-h-screen pt-10 md:pt-12 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Page header */}
         <motion.div
